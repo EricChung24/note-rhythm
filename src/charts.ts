@@ -72,6 +72,13 @@ export class RhythmPanel {
       r.addEventListener("click", () => hooks.onRefresh?.());
     }
     this.body = this.el(this.root, "div", "nr-body");
+    // 卡片上的光點跟著游標走
+    this.body.addEventListener("pointermove", (e) => {
+      const c = (e.target as HTMLElement).closest?.<HTMLElement>(".nr-card");
+      if (!c) return;
+      const r = c.getBoundingClientRect();
+      c.style.setProperty("--sx", `${e.clientX - r.left}px`); c.style.setProperty("--sy", `${e.clientY - r.top}px`);
+    }, { passive: true });
     this.month = data.today.slice(0, 7);
     if (typeof ResizeObserver !== "undefined") {
       this.ro = new ResizeObserver(() => { const w = this.width(); if (Math.abs(w - this.lastW) > 24) this.render(); });

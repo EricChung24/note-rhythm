@@ -252,3 +252,15 @@
   .nr-card, .nr-seg, .nr-root button.nr-btn { background: var(--nr-card); }
   .nr-sub-card, .nr-peakrow, .nr-root button.nr-alt { background: var(--nr-card2); }
 }
+
+/* ── 2026-12-22 微互動：卡片光點跟著游標、滑過浮起，按鈕按下縮一下、滑過一道光 ── */
+.nr-card { position: relative; transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+.nr-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 0%), rgba(110, 130, 255, .14), transparent 65%); }
+@media (hover: hover) { .nr-card:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 18px 36px -22px rgba(40, 40, 90, .45); } .nr-card:hover::after { opacity: 1; } }
+.nr-root button.nr-tab, .nr-root button.nr-btn { position: relative; overflow: hidden; }
+.nr-root button.nr-tab::after, .nr-root button.nr-btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -70%; width: 45%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); transform: skewX(-18deg); opacity: 0; }
+@media (hover: hover) { .nr-root button.nr-tab:hover::after, .nr-root button.nr-btn:hover::after { animation: nrShine .75s ease; } }
+@keyframes nrShine { 0% { left: -70%; opacity: 1; } 100% { left: 130%; opacity: 1; } }
+.nr-root .nr-seg button:active, .nr-root button.nr-btn:active { transform: scale(.95); }
+@media (prefers-reduced-motion: reduce) { .nr-card, .nr-card:hover { transform: none; transition: none; } .nr-root button.nr-tab::after, .nr-root button.nr-btn::after { display: none; } }
