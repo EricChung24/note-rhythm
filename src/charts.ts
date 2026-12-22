@@ -24,6 +24,7 @@ export interface Hooks {
   /** 切換「只看實際記錄／含推估」；沒有給就不顯示這個選單 */
   onSource?: (estimated: boolean) => void;
   onRefresh?: () => void;
+  onTab?: (t: Tab) => void;
   goal?: number;
 }
 
@@ -85,6 +86,7 @@ export class RhythmPanel {
     for (const k of TABS) { const b = this.tabBtns[k]; b?.classList.toggle("is-on", k === t); b?.setAttribute("aria-selected", String(k === t)); }
     this.render();
     this.body.scrollTop = 0;
+    this.hooks.onTab?.(t);
   }
   destroy() { this.ro?.disconnect(); this.root.remove(); }
 

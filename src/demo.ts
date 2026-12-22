@@ -3,10 +3,10 @@ import { RhythmPanel, type Tab } from "./charts.ts";
 import { dayKey } from "./model.ts";
 import { sampleDays } from "./sample.ts";
 
-export function mount(el: HTMLElement, opts: { tab?: Tab; dark?: boolean } = {}) {
+export function mount(el: HTMLElement, opts: { tab?: Tab; dark?: boolean; onTab?: (t: Tab) => void } = {}) {
   const today = dayKey(Date.now());
   const { days, tasks } = sampleDays(today);
-  const p = new RhythmPanel(el, { days, tasks, today, estimated: false }, { goal: 1000 });
+  const p = new RhythmPanel(el, { days, tasks, today, estimated: false }, { goal: 1000, onTab: opts.onTab });
   if (opts.dark) p.root.classList.add("nr-dark");
   if (opts.tab) p.show(opts.tab);
   return {
