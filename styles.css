@@ -195,3 +195,42 @@
 }
 .is-mobile .nr-banner { height: 112px; }
 @media (prefers-reduced-motion: reduce) { .nr-root * { transition: none !important; } }
+
+/* ── 2026-12-22 毛玻璃：內容後面一層淡彩光，卡片、分段按鈕、小卡都是半透明玻璃 ── */
+.nr-root::before { content: ""; position: absolute; inset: 96px 0 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(38% 30% at 12% 18%, rgba(120, 140, 230, .26), transparent 70%),
+    radial-gradient(34% 28% at 88% 34%, rgba(240, 170, 120, .22), transparent 70%),
+    radial-gradient(40% 32% at 30% 78%, rgba(110, 190, 160, .20), transparent 70%),
+    radial-gradient(36% 30% at 82% 88%, rgba(170, 130, 210, .20), transparent 70%); }
+.nr-banner, .nr-body { position: relative; z-index: 1; }
+.nr-banner { z-index: 2; }
+.nr-body { background: transparent; }
+.nr-card {
+  background: rgba(252, 252, 250, .58); border: 1px solid rgba(255, 255, 255, .7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 1px 2px rgba(0, 0, 0, .04), 0 10px 28px -18px rgba(40, 40, 80, .35);
+  -webkit-backdrop-filter: saturate(170%) blur(18px); backdrop-filter: saturate(170%) blur(18px); }
+.nr-sub-card, .nr-peakrow, .nr-root button.nr-alt {
+  background: rgba(255, 255, 255, .5); border-color: rgba(255, 255, 255, .75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9); }
+.nr-seg { background: rgba(255, 255, 255, .42); border: 1px solid rgba(255, 255, 255, .6);
+  -webkit-backdrop-filter: saturate(160%) blur(12px); backdrop-filter: saturate(160%) blur(12px); }
+.nr-root .nr-seg button.is-on { background: rgba(255, 255, 255, .92); }
+.nr-root button.nr-btn { background: rgba(255, 255, 255, .6); border-color: rgba(255, 255, 255, .8);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.theme-dark .nr-root::before, .nr-root.nr-dark::before { opacity: .55; }
+.theme-dark .nr-card, .nr-root.nr-dark .nr-card { background: rgba(30, 32, 44, .55); border-color: rgba(255, 255, 255, .09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 10px 28px -18px rgba(0, 0, 0, .7); }
+.theme-dark .nr-sub-card, .nr-root.nr-dark .nr-sub-card, .theme-dark .nr-peakrow, .nr-root.nr-dark .nr-peakrow, .theme-dark .nr-root button.nr-alt, .nr-root.nr-dark button.nr-alt {
+  background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+.theme-dark .nr-seg, .nr-root.nr-dark .nr-seg { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .08); }
+.theme-dark .nr-root .nr-seg button.is-on, .nr-root.nr-dark .nr-seg button.is-on { background: rgba(255, 255, 255, .16); }
+.theme-dark .nr-root button.nr-btn, .nr-root.nr-dark button.nr-btn { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .12); }
+/* 手機模糊減半；系統「減少透明度」或不支援模糊時改回實心 */
+.is-mobile .nr-card { -webkit-backdrop-filter: saturate(160%) blur(10px); backdrop-filter: saturate(160%) blur(10px); }
+@media (max-width: 560px) { .nr-card { -webkit-backdrop-filter: saturate(160%) blur(10px); backdrop-filter: saturate(160%) blur(10px); } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .nr-card { background: var(--nr-card); } }
+@media (prefers-reduced-transparency: reduce) {
+  .nr-root::before { display: none; }
+  .nr-card, .nr-seg, .nr-root button.nr-btn { background: var(--nr-card); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
