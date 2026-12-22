@@ -1,0 +1,14 @@
+{
+  "name": "note-rhythm",
+  "version": "0.1.0",
+  "description": "筆記節奏：看見自己每天寫了多少、什麼時候最有精神。",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "python3 tools/banner.py && tsc -noEmit -skipLibCheck && node esbuild.config.mjs production && node esbuild.demo.mjs",
+    "test": "node --test --experimental-strip-types --no-warnings tests/*.test.ts"
+  },
+  "author": "page-369",
+  "license": "UNLICENSED",
+  "private": true
+}

@@ -1,0 +1,10 @@
+{
+  "id": "note-rhythm",
+  "name": "Note Rhythm",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "筆記節奏：每天的寫作分數、連續天數、年度熱圖、逐小時活躍時段和年輪，全部在本機記錄.",
+  "author": "page-369",
+  "authorUrl": "https://github.com/EricChung24",
+  "isDesktopOnly": false
+}
