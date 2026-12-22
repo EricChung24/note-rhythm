@@ -234,3 +234,21 @@
   .nr-root::before { display: none; }
   .nr-card, .nr-seg, .nr-root button.nr-btn { background: var(--nr-card); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* ── 2026-12-22 再透明一點 ── */
+.nr-root::before { background:
+    radial-gradient(38% 30% at 12% 18%, rgba(120, 140, 230, .34), transparent 70%),
+    radial-gradient(34% 28% at 88% 34%, rgba(240, 170, 120, .30), transparent 70%),
+    radial-gradient(40% 32% at 30% 78%, rgba(110, 190, 160, .28), transparent 70%),
+    radial-gradient(36% 30% at 82% 88%, rgba(170, 130, 210, .28), transparent 70%); }
+.nr-card { background: rgba(252, 252, 250, .36); border-color: rgba(255, 255, 255, .62); }
+.nr-sub-card, .nr-peakrow, .nr-root button.nr-alt { background: rgba(255, 255, 255, .32); border-color: rgba(255, 255, 255, .66); }
+.nr-seg { background: rgba(255, 255, 255, .26); }
+.nr-root .nr-seg button.is-on { background: rgba(255, 255, 255, .78); }
+.nr-root button.nr-btn { background: rgba(255, 255, 255, .4); }
+.theme-dark .nr-card, .nr-root.nr-dark .nr-card { background: rgba(30, 32, 44, .38); }
+.theme-dark .nr-sub-card, .nr-root.nr-dark .nr-sub-card, .theme-dark .nr-peakrow, .nr-root.nr-dark .nr-peakrow, .theme-dark .nr-root button.nr-alt, .nr-root.nr-dark button.nr-alt { background: rgba(255, 255, 255, .035); }
+@media (prefers-reduced-transparency: reduce) {
+  .nr-card, .nr-seg, .nr-root button.nr-btn { background: var(--nr-card); }
+  .nr-sub-card, .nr-peakrow, .nr-root button.nr-alt { background: var(--nr-card2); }
+}
