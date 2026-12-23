@@ -226,6 +226,12 @@ export class RhythmPanel {
     const pb = this.svg(top, pw, 6, "nr-prog");
     this.s(pb, "rect", { x: 0, y: 0, width: pw, height: 6, rx: 3, class: "nr-track" });
     this.s(pb, "rect", { x: 0, y: 0, width: Math.max(6, Math.min(1, words / goal) * pw), height: 6, rx: 3, class: "nr-fill" });
+    // 今天還沒開始：告訴他下一步，而不是只看到一個 0
+    if (score(td) === 0) {
+      this.el(top, "p", "nr-hint", st.current > 0
+        ? `今天還沒開始。寫一句就會開始算分，連續 ${st.current} 天也能接下去。`
+        : "今天還沒開始。打開一則筆記寫一句，分數就會開始跳。");
+    }
 
     const segRow = this.el(this.body, "div", "nr-segrow");
     this.seg(segRow, (["7", "30", "90", "year", "365"] as RangeKey[]).map((k) => [k, RANGE_LABEL[k]]), this.range, (v) => { this.range = v; this.render(); });
