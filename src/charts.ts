@@ -46,6 +46,8 @@ export class RhythmPanel {
   private ro: ResizeObserver | null = null;
   private lastW = 0;
   private animNext = true;
+  private pill?: HTMLElement;
+  private tabsEl?: HTMLElement;
   private doc: Document;
 
   constructor(host: HTMLElement, private data: RhythmData, private hooks: Hooks = {}) {
@@ -60,6 +62,9 @@ export class RhythmPanel {
       b.setAttribute("role", "tab"); b.addEventListener("click", () => this.show(t));
       this.tabBtns[t] = b;
     }
+    // 選中的分頁底下是一顆會滑過去、帶彈性的玻璃膠囊
+    this.tabsEl = tabs; tabs.classList.add("nr-has-pill");
+    this.pill = this.doc.createElement("span"); this.pill.className = "nr-pill"; this.pill.setAttribute("aria-hidden", "true"); tabs.prepend(this.pill);
     const tools = this.el(bar, "div", "nr-tools");
     if (hooks.onSource) {
       const sel = this.el(tools, "select", "nr-select") as HTMLSelectElement;
@@ -92,7 +97,7 @@ export class RhythmPanel {
     }, { passive: true });
     this.month = data.today.slice(0, 7);
     if (typeof ResizeObserver !== "undefined") {
-      this.ro = new ResizeObserver(() => { const w = this.width(); if (Math.abs(w - this.lastW) > 24) this.render(); });
+      this.ro = new ResizeObserver(() => { const w = this.width(); this.placePill(); if (Math.abs(w - this.lastW) > 24) this.render(); });
       this.ro.observe(this.root);
     }
     this.show("dashboard");
@@ -102,9 +107,19 @@ export class RhythmPanel {
   show(t: Tab) {
     this.tab = t; this.animNext = true;
     for (const k of TABS) { const b = this.tabBtns[k]; b?.classList.toggle("is-on", k === t); b?.setAttribute("aria-selected", String(k === t)); }
+    this.placePill();
     this.render();
     this.body.scrollTop = 0;
     this.hooks.onTab?.(t);
+  }
+  private placePill() {
+    const b = this.tabBtns[this.tab], p = this.pill;
+    if (!b || !p || !b.offsetWidth) return;
+    const first = !p.classList.contains("is-set");
+    p.classList.toggle("nr-now", first);
+    p.style.setProperty("--pw", `${b.offsetWidth}px`); p.style.setProperty("--ph", `${b.offsetHeight}px`);
+    p.style.setProperty("--px", `${b.offsetLeft}px`); p.style.setProperty("--py", `${b.offsetTop}px`);
+    if (first) { void p.offsetWidth; p.classList.add("is-set"); p.classList.remove("nr-now"); }
   }
   destroy() { this.ro?.disconnect(); this.root.remove(); }
 

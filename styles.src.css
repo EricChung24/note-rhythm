@@ -270,7 +270,7 @@
 @keyframes nrIn { from { opacity: 0; transform: translateY(14px) scale(.985); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
 .nr-enter svg rect:not(.nr-track) { transform-box: fill-box; transform-origin: 50% 100%; animation: nrGrowY .7s cubic-bezier(.2, .9, .3, 1.1) both; }
 .nr-enter svg.nr-prog rect.nr-fill { transform-origin: 0 50%; animation-name: nrGrowX; }
-.nr-enter svg circle { transform-box: fill-box; transform-origin: center; animation: nrPop .5s cubic-bezier(.2, .9, .3, 1.4) both; }
+.nr-enter svg circle:not(.nr-fill-c) { transform-box: fill-box; transform-origin: center; animation: nrPop .5s cubic-bezier(.2, .9, .3, 1.4) both; }
 .nr-enter svg path { animation: nrFade .9s ease both; }
 .nr-enter svg.nr-rings path { transform-box: view-box; transform-origin: center; animation: nrFan .8s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes nrFade { from { opacity: 0; } to { opacity: 1; } }
@@ -283,3 +283,19 @@
 @keyframes nrRip { to { transform: scale(30); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .nr-enter > *, .nr-enter svg * { animation: none !important; } .nr-root .nr-ripple { display: none; } }
 .nr-root .nr-seg button, .nr-root button.nr-alt, .nr-root .nr-nav button.nr-icon { position: relative; overflow: hidden; }
+
+/* ── 2026-12-23 液態玻璃：分頁底下滑動的玻璃膠囊、果凍按壓、進度環畫出來 ── */
+.nr-tabs.nr-has-pill { position: relative; isolation: isolate; }
+.nr-pill { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 8px; pointer-events: none; width: var(--pw, 0); height: var(--ph, 0); transform: translate(var(--px, 0), var(--py, 0)); opacity: 0;
+  background: linear-gradient(180deg, #4453B8, var(--nr-indigo)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 6px 16px -6px rgba(46, 58, 140, .6);
+  transition: transform .55s cubic-bezier(.34, 1.56, .5, 1), width .55s cubic-bezier(.34, 1.56, .5, 1); }
+.nr-pill.is-set { opacity: 1; }
+.nr-pill.nr-now { transition: none; }
+.theme-dark .nr-pill, .nr-root.nr-dark .nr-pill { background: linear-gradient(180deg, #5363D0, #3B4AB0); }
+.nr-tabs.nr-has-pill button.nr-tab { position: relative; z-index: 1; }
+.nr-tabs.nr-has-pill:has(.nr-pill.is-set) button.nr-tab.is-on { background: transparent !important; border-color: transparent !important; box-shadow: none; }
+.nr-root button.nr-tab, .nr-root .nr-seg button, .nr-root button.nr-btn, .nr-root button.nr-icon { transition: transform .5s cubic-bezier(.34, 1.56, .5, 1), background-color .2s, color .2s; }
+.nr-root button.nr-tab:active, .nr-root .nr-seg button:active, .nr-root button.nr-btn:active, .nr-root button.nr-icon:active { transform: scale(1.06, .9); transition-duration: .12s; }
+.nr-enter svg.nr-ring circle.nr-fill-c { animation: nrRing 1.1s cubic-bezier(.3, 1.2, .5, 1) both; }
+@keyframes nrRing { from { stroke-dasharray: 0 94.2; } }
+@media (prefers-reduced-motion: reduce) { .nr-pill { transition: none; } .nr-root button:active { transform: none !important; } }
