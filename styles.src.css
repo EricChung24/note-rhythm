@@ -264,3 +264,22 @@
 @keyframes nrShine { 0% { left: -70%; opacity: 1; } 100% { left: 130%; opacity: 1; } }
 .nr-root .nr-seg button:active, .nr-root button.nr-btn:active { transform: scale(.95); }
 @media (prefers-reduced-motion: reduce) { .nr-card, .nr-card:hover { transform: none; transition: none; } .nr-root button.nr-tab::after, .nr-root button.nr-btn::after { display: none; } }
+
+/* ── 2026-12-22 進場動畫：換分頁時卡片依序浮上來、長條和點長出來、年輪一瓣一瓣展開 ── */
+.nr-enter > * { animation: nrIn .6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes nrIn { from { opacity: 0; transform: translateY(14px) scale(.985); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.nr-enter svg rect:not(.nr-track) { transform-box: fill-box; transform-origin: 50% 100%; animation: nrGrowY .7s cubic-bezier(.2, .9, .3, 1.1) both; }
+.nr-enter svg.nr-prog rect.nr-fill { transform-origin: 0 50%; animation-name: nrGrowX; }
+.nr-enter svg circle { transform-box: fill-box; transform-origin: center; animation: nrPop .5s cubic-bezier(.2, .9, .3, 1.4) both; }
+.nr-enter svg path { animation: nrFade .9s ease both; }
+.nr-enter svg.nr-rings path { transform-box: view-box; transform-origin: center; animation: nrFan .8s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes nrFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nrGrowY { from { transform: scaleY(0); opacity: .2; } to { transform: none; opacity: 1; } }
+@keyframes nrGrowX { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes nrPop { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes nrFan { from { transform: scale(.55) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+/* 點一下：從點的地方散開一圈光 */
+.nr-root .nr-ripple { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; pointer-events: none; background: rgba(110, 130, 255, .35); animation: nrRip .6s ease-out forwards; z-index: 5; }
+@keyframes nrRip { to { transform: scale(30); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .nr-enter > *, .nr-enter svg * { animation: none !important; } .nr-root .nr-ripple { display: none; } }
+.nr-root .nr-seg button, .nr-root button.nr-alt, .nr-root .nr-nav button.nr-icon { position: relative; overflow: hidden; }

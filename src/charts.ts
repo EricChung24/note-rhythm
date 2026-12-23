@@ -45,6 +45,7 @@ export class RhythmPanel {
   private month = "";
   private ro: ResizeObserver | null = null;
   private lastW = 0;
+  private animNext = true;
   private doc: Document;
 
   constructor(host: HTMLElement, private data: RhythmData, private hooks: Hooks = {}) {
@@ -72,6 +73,16 @@ export class RhythmPanel {
       r.addEventListener("click", () => hooks.onRefresh?.());
     }
     this.body = this.el(this.root, "div", "nr-body");
+    // 點按鈕：從點的地方散開一圈光
+    this.root.addEventListener("pointerdown", (e) => {
+      const b = (e.target as HTMLElement).closest?.<HTMLElement>("button");
+      if (!b || !this.root.contains(b)) return;
+      const win = this.doc.defaultView;
+      if (win?.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const r = b.getBoundingClientRect(), d = this.doc.createElement("span");
+      d.className = "nr-ripple"; d.style.left = `${e.clientX - r.left}px`; d.style.top = `${e.clientY - r.top}px`;
+      b.appendChild(d); win?.setTimeout(() => d.remove(), 650);
+    }, { passive: true });
     // 卡片上的光點跟著游標走
     this.body.addEventListener("pointermove", (e) => {
       const c = (e.target as HTMLElement).closest?.<HTMLElement>(".nr-card");
@@ -89,7 +100,7 @@ export class RhythmPanel {
 
   setData(d: RhythmData) { this.data = d; this.render(); }
   show(t: Tab) {
-    this.tab = t;
+    this.tab = t; this.animNext = true;
     for (const k of TABS) { const b = this.tabBtns[k]; b?.classList.toggle("is-on", k === t); b?.setAttribute("aria-selected", String(k === t)); }
     this.render();
     this.body.scrollTop = 0;
@@ -159,6 +170,26 @@ export class RhythmPanel {
     this.body.replaceChildren();
     this.body.dataset.tab = this.tab;
     ({ dashboard: () => this.dashboard(), review: () => this.review(), analytics: () => this.analytics(), rings: () => this.rings(), hours: () => this.hours() })[this.tab]();
+    const anim = this.animNext; this.animNext = false;
+    if (anim) this.enter();
+  }
+
+  // 換分頁時的進場動畫：卡片依序浮上來、長條和點長出來、大數字往上跳（系統減少動態時不做）
+  private enter() {
+    const win = this.doc.defaultView;
+    if (!win || win.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    this.body.classList.remove("nr-enter"); void this.body.offsetWidth; this.body.classList.add("nr-enter");
+    [...this.body.children].forEach((c, i) => (c as HTMLElement).style.setProperty("--i", String(Math.min(i, 8))));
+    const marks = this.body.querySelectorAll<SVGElement>("svg rect:not(.nr-track), svg circle, svg path");
+    const n = marks.length, step = n > 400 ? 900 / n : 6;
+    marks.forEach((m, i) => { m.style.animationDelay = `${Math.round(120 + Math.min(i * step, 900))}ms`; });
+    this.body.querySelectorAll<HTMLElement>(".nr-num").forEach((el) => {
+      const txt = el.textContent ?? ""; const m = /^([\d,]+)(\.\d+)?$/.exec(txt); if (!m) return;
+      const to = parseFloat(txt.replace(/,/g, "")), dec = m[2] ? m[2].length - 1 : 0, t0 = win.performance.now(), dur = 900;
+      const tick = () => { const p = Math.min(1, (win.performance.now() - t0) / dur), v = to * (1 - Math.pow(1 - p, 3)); el.textContent = p < 1 ? v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) : txt; if (p < 1) win.requestAnimationFrame(tick); };
+      win.requestAnimationFrame(tick);
+    });
+    win.setTimeout(() => this.body.classList.remove("nr-enter"), 2200);
   }
 
   // ---------- 看板 ----------
