@@ -40,17 +40,17 @@
 .theme-dark .nr-root button.nr-tab.is-on, .nr-root.nr-dark button.nr-tab.is-on { background: #3B4AB0; border-color: #3B4AB0; }
 .nr-tools { display: flex; gap: 6px; flex: none; }
 .nr-root .nr-select { padding: 0 8px; -webkit-appearance: none; appearance: none; }
-.nr-root button.nr-icon { width: 28px; padding: 0; display: inline-grid; place-items: center; font-size: 14px; }
+.nr-root button.nr-icon { width: 28px; padding: 0; display: inline-grid; place-items: center; font-size: 15px; }
 .nr-root button.nr-icon[disabled] { opacity: .35; cursor: default; }
 
 /* ── 內容 ── */
 .nr-body { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 16px 28px; }
-.nr-card { background: var(--nr-card); border: 1px solid var(--nr-line); border-radius: 14px; padding: 14px; margin-top: 12px; box-shadow: 0 1px 2px rgba(0, 0, 0, .03); }
+.nr-card { background: var(--nr-card); border: 1px solid var(--nr-line); border-radius: 12px; padding: 14px; margin-top: 12px; box-shadow: 0 1px 2px rgba(0, 0, 0, .03); }
 .nr-card.nr-pad { padding: 18px; }
 .nr-card-h { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
 .nr-ic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--nr-chip); color: var(--nr-indigo); font-size: 13px; flex: none; }
-.nr-card-t b { display: block; font-size: 13.5px; font-weight: 600; }
-.nr-card-t small { display: block; color: var(--nr-mute); font-size: 11.5px; }
+.nr-card-t b { display: block; font-size: 13px; font-weight: 600; }
+.nr-card-t small { display: block; color: var(--nr-mute); font-size: 12px; }
 .nr-sub-card { background: var(--nr-card2); border: 1px solid var(--nr-line); border-radius: 12px; padding: 14px; min-width: 0; }
 .nr-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .nr-row2 { justify-content: space-between; align-items: center; margin: 8px 0 10px; padding-top: 10px; border-top: 1px solid var(--nr-line); }
@@ -59,30 +59,30 @@
 .nr-lab b { color: var(--nr-ink); font-weight: 600; }
 .nr-blue { color: var(--nr-indigo) !important; }
 .nr-big { display: flex; align-items: baseline; gap: 5px; margin: 2px 0; }
-.nr-num { font-size: 30px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15; }
-.nr-big.sm .nr-num { font-size: 22px; }
-.nr-big.xl .nr-num { font-size: 34px; }
+.nr-num { font-size: 32px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.nr-big.sm .nr-num { font-size: 24px; }
+.nr-big.xl .nr-num { font-size: 32px; }
 .nr-unit { color: var(--nr-mute); font-size: 12px; }
-.nr-small { color: var(--nr-mute); font-size: 11.5px; margin: 2px 0 0; }
+.nr-small { color: var(--nr-mute); font-size: 12px; margin: 2px 0 0; }
 .nr-mono { font-family: var(--nr-mono); font-size: 12px; color: var(--nr-ink); font-variant-numeric: tabular-nums; }
-.nr-chip { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 8px; background: var(--nr-chip); color: var(--nr-mute); font-size: 11.5px; white-space: nowrap; }
+.nr-chip { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 8px; background: var(--nr-chip); color: var(--nr-mute); font-size: 12px; white-space: nowrap; }
 .nr-push { margin-left: auto; }
 .nr-good { color: var(--nr-t); }
 .nr-root svg { display: block; max-width: 100%; height: auto; overflow: visible; }
 .nr-scroll { overflow-x: auto; scrollbar-width: thin; }
 .nr-scroll svg { max-width: none; }
 
-.nr-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--nr-chip); flex-wrap: wrap; }
-.nr-root .nr-seg button { height: 26px; padding: 0 10px; border: 0; border-radius: 7px; background: transparent; box-shadow: none; color: var(--nr-mute); font: 500 12px/1 var(--nr-mono); cursor: pointer; }
+.nr-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--nr-chip); flex-wrap: wrap; }
+.nr-root .nr-seg button { height: 26px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; box-shadow: none; color: var(--nr-mute); font: 500 12px/1 var(--nr-mono); cursor: pointer; }
 .nr-root .nr-seg button.is-on { background: var(--nr-card2); color: var(--nr-ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .1); }
-.nr-seg.sm button { height: 24px; padding: 0 8px; font-size: 11.5px; }
+.nr-seg.sm button { height: 24px; padding: 0 8px; font-size: 12px; }
 .nr-segrow { display: flex; justify-content: flex-end; margin-top: 12px; }
 .nr-ctl { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 
 .nr-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
 .nr-h { margin: 0; font: 500 24px/1.2 var(--nr-mono); letter-spacing: -.01em; }
 .nr-sub { margin: 4px 0 0; color: var(--nr-mute); }
-.nr-meta { margin: 6px 0 0; color: var(--nr-faint); font-size: 11.5px; }
+.nr-meta { margin: 6px 0 0; color: var(--nr-faint); font-size: 12px; }
 .nr-root button.nr-btn { height: 28px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--nr-line); background: var(--nr-card2); color: var(--nr-ink); font: 500 12px/1 var(--nr-mono); cursor: pointer; }
 
 /* 看板 */
@@ -91,11 +91,11 @@
 .nr-minis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start; }
 .nr-mini { padding: 12px; }
 .nr-trow { display: grid; grid-template-columns: 2.4em 56px 1fr; align-items: center; gap: 6px; margin-top: 6px; white-space: nowrap; }
-.nr-trow .nr-mono { font-size: 11px; }
+.nr-trow .nr-mono { font-size: 12px; }
 .nr-trow svg { width: 56px; }
 @container nr (max-width: 620px) { .nr-ov { grid-template-columns: 1fr; } }
 .nr-root { container: nr / inline-size; }
-.nr-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 8px; color: var(--nr-mute); font-size: 11.5px; }
+.nr-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 8px; color: var(--nr-mute); font-size: 12px; }
 .nr-lg-gap::before { content: ""; display: inline-block; width: 16px; border-top: 1.5px dashed var(--nr-faint); margin-right: 6px; vertical-align: middle; }
 .nr-lg-avg::before { content: ""; display: inline-block; width: 16px; border-top: 1.5px dashed var(--nr-indigo-2); margin-right: 6px; vertical-align: middle; }
 .nr-key::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 0; background: var(--k); }
@@ -150,10 +150,10 @@
 .nr-stat b { display: block; margin-top: 2px; font-size: 15px; font-weight: 500; }
 @container nr (max-width: 560px) { .nr-stats { grid-template-columns: 1fr 1fr; } .nr-stat:nth-child(3) { border-left: 0; } .nr-stat:nth-child(n+3) { border-top: 1px solid var(--nr-line); } }
 .nr-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-.nr-cal-wd { text-align: center; color: var(--nr-faint); font-size: 11px; }
+.nr-cal-wd { text-align: center; color: var(--nr-faint); font-size: 12px; }
 .nr-cal-d { display: grid; justify-items: center; gap: 1px; padding: 6px 0 4px; border-radius: 8px; border: 1px solid transparent; color: var(--nr-mute); }
 .nr-cal-d b { font-weight: 500; font-size: 12px; color: var(--nr-ink); }
-.nr-cal-d small { font-size: 11px; min-height: 1.3em; color: var(--nr-faint); }
+.nr-cal-d small { font-size: 12px; min-height: 1.3em; color: var(--nr-faint); }
 .nr-cal-d.on { background: var(--nr-lv1); border-color: rgba(46, 58, 140, .12); }
 .nr-cal-d.on.l2 { background: var(--nr-lv2); }
 .nr-cal-d.on.l3 { background: var(--nr-lv3); }
@@ -161,20 +161,20 @@
 .nr-cal-d.on small { color: var(--nr-ink); }
 .nr-cal-d.today { border-color: var(--nr-indigo); }
 .nr-cal-d.future b { color: var(--nr-faint); }
-.nr-peakrow { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--nr-card2); border: 1px solid var(--nr-line); }
+.nr-peakrow { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--nr-card2); border: 1px solid var(--nr-line); }
 .nr-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px; }
 @container nr (max-width: 620px) { .nr-two { grid-template-columns: 1fr; } }
 .nr-two > .nr-card { margin-top: 12px; }
 .nr-fa { margin-top: 10px; }
 .nr-fa-t { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
-.nr-fa-t b { font-weight: 500; font-size: 12.5px; }
+.nr-fa-t b { font-weight: 500; font-size: 12px; }
 .nr-fa svg { width: 100%; }
 .nr-dh { display: flex; justify-content: space-between; margin: 12px 0 4px; padding-top: 8px; border-top: 1px solid var(--nr-line); }
 .nr-dh b { font-weight: 600; font-size: 12px; }
 .nr-task { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 5px 0; }
 .nr-ok { display: grid; place-items: center; width: 15px; height: 15px; margin-top: 2px; border-radius: 50%; border: 1.5px solid var(--nr-t); color: var(--nr-t); font-size: 9px; }
-.nr-task-t b { display: block; font-weight: 500; font-size: 12.5px; }
-.nr-task-t small { color: var(--nr-mute); font-size: 11px; }
+.nr-task-t b { display: block; font-weight: 500; font-size: 12px; }
+.nr-task-t small { color: var(--nr-mute); font-size: 12px; }
 .nr-task-t small::before { content: "● "; color: var(--nr-c); font-size: 8px; }
 
 /* 年輪 */
@@ -189,7 +189,7 @@
 
 @container nr (max-width: 520px) {
   .nr-body { padding: 4px 10px 24px; }
-  .nr-num { font-size: 26px; }
+  .nr-num { font-size: 28px; }
   .nr-big.xl .nr-num { font-size: 28px; }
   .nr-h { font-size: 20px; }
 }
@@ -308,11 +308,11 @@
   .nr-tools { order: 1; margin-left: auto; display: flex; gap: 6px; }
   .nr-tabs { order: 2; flex: 1 1 100%; overflow: visible; gap: 4px; }
   .nr-root .nr-tabs button.nr-tab { flex: 1 1 0; min-width: 0; height: 40px; padding: 0 4px; font-size: 13px; }
-  .nr-root .nr-select, .nr-root .nr-bar button.nr-icon { height: 34px; font-size: 12.5px; }
+  .nr-root .nr-select, .nr-root .nr-bar button.nr-icon { height: 34px; font-size: 12px; }
   .nr-root .nr-bar button.nr-icon { width: 34px; }
   .nr-root .nr-seg button { height: 36px; padding: 0 12px; font-size: 13px; }
-  .nr-root .nr-seg.sm button { height: 34px; padding: 0 10px; font-size: 12.5px; }
-  .nr-root .nr-nav button.nr-icon { width: 40px; height: 40px; font-size: 16px; }
+  .nr-root .nr-seg.sm button { height: 34px; padding: 0 10px; font-size: 12px; }
+  .nr-root .nr-nav button.nr-icon { width: 40px; height: 40px; font-size: 15px; }
 }
 .is-mobile .nr-banner { height: 150px; }
 
