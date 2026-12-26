@@ -4,7 +4,7 @@
   --nr-bg: #EEECE8; --nr-card: #FAFAF8; --nr-card2: #FFFFFF; --nr-ink: #1D1D1F; --nr-mute: #6E6E73; --nr-faint: #9A9A9F;
   --nr-line: rgba(0, 0, 0, .07); --nr-chip: rgba(0, 0, 0, .05);
   --nr-indigo: #2E3A8C; --nr-indigo-2: #5563B8; --nr-orange: #D2793A;
-  --nr-w: #3F4DA6; --nr-t: #3E9C78; --nr-c: #C9713A; --nr-e: #7A88D6; --nr-l: #8A5AAE;
+  --nr-w: #3F4DA6; --nr-t: #3E9C78; --nr-c: #C9713A; --nr-e: #D9488A; --nr-l: #A67C00;
   --nr-lv0: #E3E2DE; --nr-lv1: #C9CEEA; --nr-lv2: #98A2DA; --nr-lv3: #5F6CC0; --nr-lv4: #2E3A8C;
   --nr-mono: ui-monospace, "SF Mono", Menlo, Consolas, "PingFang TC", "Noto Sans TC", monospace;
   --nr-sky: url("data:image/png;base64,{{DAY}}");
@@ -16,7 +16,7 @@
   --nr-bg: #16171B; --nr-card: #1F2025; --nr-card2: #26272D; --nr-ink: #F2F2F4; --nr-mute: #A1A1A8; --nr-faint: #77777F;
   --nr-line: rgba(255, 255, 255, .08); --nr-chip: rgba(255, 255, 255, .08);
   --nr-indigo: #7C8CFF; --nr-indigo-2: #5D6BD8;
-  --nr-w: #6F7EE8; --nr-t: #4FC092; --nr-c: #E38B4C; --nr-e: #A3AEF0; --nr-l: #B486D8;
+  --nr-w: #6F7EE8; --nr-t: #38A97C; --nr-c: #D9793C; --nr-e: #E24D8B; --nr-l: #C9931A;
   --nr-lv0: #2A2B31; --nr-lv1: #333A66; --nr-lv2: #45509A; --nr-lv3: #6170D0; --nr-lv4: #95A2FF;
   --nr-sky: url("data:image/png;base64,{{NIGHT}}");
 }
@@ -315,3 +315,6 @@
   .nr-root .nr-nav button.nr-icon { width: 40px; height: 40px; font-size: 16px; }
 }
 .is-mobile .nr-banner { height: 150px; }
+
+/* ── 2026-12-26 圖表：五種動作的顏色重新挑過（一般和色盲都分得出），疊起來的每一段之間留一道細縫 ── */
+.nr-root svg rect[class^="nr-k-"], .nr-root svg path[class^="nr-k-"] { stroke: var(--nr-card); stroke-width: 1.25px; paint-order: stroke; }
