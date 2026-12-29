@@ -34,10 +34,10 @@
   background: rgba(255, 255, 255, .62); color: #2A2D3A; font: 500 12px/1 var(--nr-mono); box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
   -webkit-backdrop-filter: saturate(160%) blur(8px); backdrop-filter: saturate(160%) blur(8px); cursor: pointer; transition: background-color .2s, color .2s, transform .2s;
 }
-.nr-root button.nr-tab.is-on { background: var(--nr-indigo); border-color: var(--nr-indigo); color: #FFFFFF; }
+.nr-root button.nr-tab.is-on { background: #4A6652; border-color: #4A6652; color: #FFFFFF; }
 .nr-root button.nr-tab:active, .nr-root button.nr-icon:active { transform: scale(.96); }
 .theme-dark .nr-root button.nr-tab:not(.is-on), .nr-root.nr-dark button.nr-tab:not(.is-on), .theme-dark .nr-root .nr-select, .nr-root.nr-dark .nr-select, .theme-dark .nr-root button.nr-icon, .nr-root.nr-dark button.nr-icon { background: rgba(30, 34, 60, .6); border-color: rgba(255, 255, 255, .14); color: #E4E6F5; }
-.theme-dark .nr-root button.nr-tab.is-on, .nr-root.nr-dark button.nr-tab.is-on { background: #3B4AB0; border-color: #3B4AB0; }
+.theme-dark .nr-root button.nr-tab.is-on, .nr-root.nr-dark button.nr-tab.is-on { background: #557A5F; border-color: #557A5F; }
 .nr-tools { display: flex; gap: 6px; flex: none; }
 .nr-root .nr-select { padding: 0 8px; -webkit-appearance: none; appearance: none; }
 .nr-root button.nr-icon { width: 28px; padding: 0; display: inline-grid; place-items: center; font-size: 15px; }
@@ -287,11 +287,11 @@
 /* ── 2026-12-23 液態玻璃：分頁底下滑動的玻璃膠囊、果凍按壓、進度環畫出來 ── */
 .nr-tabs.nr-has-pill { position: relative; isolation: isolate; }
 .nr-pill { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 8px; pointer-events: none; width: var(--pw, 0); height: var(--ph, 0); transform: translate(var(--px, 0), var(--py, 0)); opacity: 0;
-  background: linear-gradient(180deg, #4453B8, var(--nr-indigo)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 6px 16px -6px rgba(46, 58, 140, .6);
+  background: linear-gradient(180deg, #58775F, #4A6652); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 6px 16px -6px rgba(58, 86, 66, .55);
   transition: transform .55s cubic-bezier(.34, 1.56, .5, 1), width .55s cubic-bezier(.34, 1.56, .5, 1); }
 .nr-pill.is-set { opacity: 1; }
 .nr-pill.nr-now { transition: none; }
-.theme-dark .nr-pill, .nr-root.nr-dark .nr-pill { background: linear-gradient(180deg, #5363D0, #3B4AB0); }
+.theme-dark .nr-pill, .nr-root.nr-dark .nr-pill { background: linear-gradient(180deg, #678C71, #557A5F); }
 .nr-tabs.nr-has-pill button.nr-tab { position: relative; z-index: 1; }
 .nr-tabs.nr-has-pill:has(.nr-pill.is-set) button.nr-tab.is-on { background: transparent !important; border-color: transparent !important; box-shadow: none; }
 .nr-root button.nr-tab, .nr-root .nr-seg button, .nr-root button.nr-btn, .nr-root button.nr-icon { transition: transform .5s cubic-bezier(.34, 1.56, .5, 1), background-color .2s, color .2s; }
