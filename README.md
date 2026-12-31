@@ -39,6 +39,11 @@ page-369 的第三款 Obsidian 外掛。看見自己每天寫了多少、什麼�
 
 ## 更新紀錄
 
+**2026-12-31 網站頁**
+
+- 加上自己的介紹網站（docs/index.html）：https://ericchung24.github.io/note-rhythm/
+- 網站裡可以直接試玩，也連得到 page-369 三款外掛的總介紹：https://ericchung24.github.io/inbox-compass/
+
 **2026-12-29 灰綠配色**
 
 - 選中的分頁改成灰綠色；圖表的顏色不變。
