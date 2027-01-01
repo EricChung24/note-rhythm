@@ -202,8 +202,15 @@ class RhythmView extends ItemView {
       onExport: (svg, name) => void this.plugin.exportSvg(svg, name),
       onSource: (est) => { this.estimated = est; void this.refresh(); },
       onRefresh: () => void this.refresh(true),
+      onWrite: () => void this.openToWrite(),
     });
     this.registerEvent(this.app.workspace.on("active-leaf-change", (l) => { if (l === this.leaf) void this.refresh(); }));
+  }
+  /** 開始寫：打開最近用過的筆記；一則都沒有就新增一則 */
+  private async openToWrite() {
+    const recent = this.app.workspace.getLastOpenFiles().map((p) => this.app.vault.getAbstractFileByPath(p)).find((f): f is TFile => f instanceof TFile && f.extension === "md");
+    const file = recent ?? await this.app.vault.create(normalizePath(`未命名 ${new Date().toLocaleDateString("sv")}.md`), "");
+    await this.app.workspace.getLeaf(false).openFile(file);
   }
   show(t: Tab) { this.panel?.show(t); }
   async refresh(force = false) {

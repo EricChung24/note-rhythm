@@ -6,7 +6,13 @@ import { sampleDays } from "./sample.ts";
 export function mount(el: HTMLElement, opts: { tab?: Tab; dark?: boolean; onTab?: (t: Tab) => void } = {}) {
   const today = dayKey(Date.now());
   const { days, tasks } = sampleDays(today);
-  const p = new RhythmPanel(el, { days, tasks, today, estimated: false }, { goal: 1000, onTab: opts.onTab });
+  const p = new RhythmPanel(el, { days, tasks, today, estimated: false }, {
+    goal: 1000, onTab: opts.onTab,
+    onWrite: () => {
+      const t = el.ownerDocument.createElement("div"); t.className = "nr-toast"; t.textContent = "在 Obsidian 裡，這顆按鈕會打開你最近的筆記。";
+      p.root.appendChild(t); setTimeout(() => t.remove(), 2600);
+    },
+  });
   if (opts.dark) p.root.classList.add("nr-dark");
   if (opts.tab) p.show(opts.tab);
   return {

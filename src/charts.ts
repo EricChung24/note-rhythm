@@ -25,6 +25,8 @@ export interface Hooks {
   onSource?: (estimated: boolean) => void;
   onRefresh?: () => void;
   onTab?: (t: Tab) => void;
+  /** 「開始寫」：打開一則筆記；沒有給就不顯示這顆按鈕 */
+  onWrite?: () => void;
   goal?: number;
 }
 
@@ -221,7 +223,13 @@ export class RhythmPanel {
     const words = td?.w ?? 0;
     const wl = this.el(r2, "span", "nr-lab");
     this.el(wl, "b", "", "寫作 "); this.el(wl, "span", "nr-mono", `${fmt(words, 0)} / ${fmt(goal, 0)} 字`);
-    this.el(r2, "span", "nr-chip", words >= goal ? "達成今天的目標" : `還差 ${fmt(goal - words, 0)} 字`);
+    const r2r = this.el(r2, "span", "nr-row2-r");
+    this.el(r2r, "span", "nr-chip", words >= goal ? "達成今天的目標" : `還差 ${fmt(goal - words, 0)} 字`);
+    if (this.hooks.onWrite) {
+      const wb = this.el(r2r, "button", "nr-btn nr-write", "開始寫") as HTMLButtonElement;
+      wb.type = "button"; wb.setAttribute("aria-label", "打開最近的筆記開始寫");
+      wb.addEventListener("click", () => this.hooks.onWrite?.());
+    }
     const pw = this.width() - 44;
     const pb = this.svg(top, pw, 6, "nr-prog");
     this.s(pb, "rect", { x: 0, y: 0, width: pw, height: 6, rx: 3, class: "nr-track" });
@@ -248,6 +256,25 @@ export class RhythmPanel {
     const lg = this.el(left, "div", "nr-legend");
     this.el(lg, "span", "nr-lg-gap", "沒有記錄");
     this.el(lg, "span", "nr-lg-avg", "記錄天的平均");
+    // 看不清楚圖的時候，也能用表格看每一天
+    const rec = rg.days.filter((k) => days[k]).reverse();
+    if (rec.length) {
+      const dt = this.el(left, "details", "nr-table");
+      this.el(dt, "summary", "", `用表格看 · ${rec.length} 天`);
+      const wrap = this.el(dt, "div", "nr-table-wrap");
+      const tb = this.el(wrap, "table");
+      const hr = this.el(this.el(tb, "thead"), "tr");
+      for (const h of ["日期", "分數", "字數", "活躍"]) this.el(hr, "th", "", h);
+      const body = this.el(tb, "tbody");
+      for (const k of rec.slice(0, 120)) {
+        const tr = this.el(body, "tr");
+        this.el(tr, "td", "", k === today ? "今天" : k.slice(5).replace("-", "/"));
+        this.el(tr, "td", "", fmt(score(days[k])));
+        this.el(tr, "td", "", fmt(days[k]?.w ?? 0, 0));
+        this.el(tr, "td", "", `${activeMin(days[k])} 分`);
+      }
+      if (rec.length > 120) this.el(wrap, "p", "nr-small", `只列最近 120 天，其他的換更短的期間看。`);
+    }
 
     const right = this.el(grid, "div", "nr-minis");
     const m1 = this.el(right, "div", "nr-sub-card nr-mini");
@@ -310,9 +337,11 @@ export class RhythmPanel {
 
   private heatGrid(parent: Element, cols: (string | null)[][], lv: (v: number) => number, w: number) {
     const { days } = this.data;
-    const lab = 22; const cell = Math.max(4, Math.min(14, Math.floor((w - lab) / cols.length) - 2)); const gap = cell > 8 ? 2.5 : 1.5;
+    const lab = 22; const gap = w > 700 ? 3 : w > 420 ? 2 : 1.5; const cell = Math.max(9, Math.min(20, Math.floor(((w - lab) / cols.length - gap) * 2) / 2)); // 手機上格子不小於 9，可以左右滑
     const W = lab + cols.length * (cell + gap); const H = 16 + 7 * (cell + gap);
-    const sv = this.svg(this.el(parent, "div", "nr-scroll"), W, H, "nr-heat");
+    const box = this.el(parent, "div", "nr-scroll nr-heat-box");
+    const sv = this.svg(box, W, H, "nr-heat");
+    if (W > w) { box.classList.add("is-wide"); requestAnimationFrame(() => { box.scrollLeft = box.scrollWidth; }); } // 先看到最近幾週
     let lastM = "";
     cols.forEach((col, c) => {
       const first = col.find((k) => k);
@@ -370,9 +399,15 @@ export class RhythmPanel {
       this.s(sv, "text", { x: padL - 6, y: Y(v) + 3, class: "nr-axis", "text-anchor": "end" }, fmt(v, 0));
     }
     if (o.gaps) { // 沒有記錄的天畫一條虛線
-      o.gaps.forEach((g, i) => { if (g) this.s(sv, "line", { x1: X(i), x2: X(Math.min(n - 1, i + 1)), y1: h - padB, y2: h - padB, class: "nr-gapline" }); });
+      let st = -1; // 連續沒有記錄的天合成一段，虛線才連得起來
+      o.gaps.forEach((g, i) => {
+        if (g && st < 0) st = i;
+        if (st >= 0 && (!g || i === n - 1)) { const e = g ? i : i - 1; this.s(sv, "line", { x1: X(Math.max(0, st - (st > 0 ? 0.5 : 0))), x2: X(Math.min(n - 1, e + (e < n - 1 ? 0.5 : 0))), y1: h - padB, y2: h - padB, class: "nr-gapline" }); st = -1; }
+      });
     }
-    if (o.avg) this.s(sv, "line", { x1: padL, x2: w - 6, y1: Y(o.avg), y2: Y(o.avg), class: "nr-avg" });
+    if (o.avg) {
+      this.s(sv, "line", { x1: padL, x2: w - 6, y1: Y(o.avg), y2: Y(o.avg), class: "nr-avg" });
+    }
     for (const s of series) {
       let d = ""; let pen = false;
       s.values.forEach((v, i) => {
@@ -382,6 +417,7 @@ export class RhythmPanel {
       this.s(sv, "path", { d, class: s.cls });
       if (s.dots && n <= 45) s.values.forEach((v, i) => { if (!o.gaps?.[i]) this.s(sv, "circle", { cx: X(i), cy: Y(v), r: 2.2, class: s.cls + " dot" }); });
     }
+    if (o.avg) this.s(sv, "text", { x: w - 6, y: Y(o.avg) - 5, class: "nr-axis nr-avg-t", "text-anchor": "end" }, `平均 ${fmt(o.avg)}`); // 畫在線上面才看得到
     const mi = series[0].values.indexOf(Math.max(...series[0].values));
     if (mi >= 0 && series[0].values[mi] > 0) {
       this.s(sv, "circle", { cx: X(mi), cy: Y(series[0].values[mi]), r: 3.5, class: "nr-peak" });
